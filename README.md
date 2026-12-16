@@ -283,4 +283,4 @@ https://github.com/bhuvanadattareguri04-droid/marketup-ai
 
 ---
 
-*Developed as a Buildathon project to explore practical applications of Artificial Intelligence in small-business marketing.*
+
