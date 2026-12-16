@@ -1,69 +1,267 @@
 # MarketUp AI
+### Smarter Marketing. Better Growth.
 
-**Tagline:** *Smarter Marketing. Better Growth.*
-
-MarketUp AI is an AI-powered marketing assistant MVP built for small businesses, local shops, startups, and entrepreneurs. It connects MongoDB user accounts and business profiles directly with the Groq API to generate tailored social media content, plan weekly and monthly content calendars, design budget-capped marketing campaigns, and track live dashboard metrics.
-
----
-
-## Architecture & Tech Stack
-
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES Modules), Bootstrap 5, Bootstrap Icons, Chart.js
-- **Backend:** Python 3.10+, FastAPI, Pydantic, PyMongo, PyJWT, bcrypt, httpx
-- **Database:** MongoDB (`users`, `businesses`, `contents`, `content_plans`, `campaigns`)
-- **AI Integration:** Groq Chat Completions API (structured JSON mode, configurable via `GROQ_MODEL`)
+An AI-powered marketing assistant designed to help small businesses plan, create and organise their marketing activities.
 
 ---
 
-## Setup & Running Locally
+## About the Project
 
-### 1. Create and activate the Python virtual environment
+Marketing is an important part of running a business, but managing social media content, planning promotions and creating campaigns can be difficult for small business owners.
+
+MarketUp AI brings these activities together in one place. It uses AI to help business owners prepare social media posts, understand product images, organise content schedules and develop marketing campaigns based on their business goals.
+
+The project was developed as a Minimum Viable Product (MVP) for the Buildathon, focusing on practical AI integration and useful workflows for local businesses, startups and entrepreneurs.
+
+## Features
+
+### 1. AI Content Studio
+- Generate social media captions and marketing content.
+- Upload product images for image-assisted content generation.
+- Generate titles, hashtags and calls to action.
+- Choose the platform, content type and brand tone.
+- Preview, edit, regenerate, copy and save content.
+
+### 2. Content Planner
+- Organise marketing activities.
+- Generate weekly content plans.
+- View and manage planned content.
+- Keep marketing activities organised in one place.
+
+### 3. Campaign Studio
+- Generate AI-powered marketing campaign strategies.
+- Define campaign objectives and target audiences.
+- Set campaign budgets and duration.
+- Get promotional ideas and suggested activities.
+- View suggested budget allocation.
+
+### 4. Business Profile
+- Maintain business information.
+- Add products and services.
+- Provide business details for personalised AI suggestions.
+
+### 5. Dashboard
+- View marketing activity and summary information.
+- Monitor saved content and campaigns.
+- Access the main application modules.
+
+### 6. User Authentication
+- Register and log in to individual accounts.
+- Maintain separate business workspaces.
+- Store user-related information securely.
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5 |
+| Icons | Bootstrap Icons |
+| Charts | Chart.js |
+| Backend | Python, FastAPI |
+| Database | MongoDB Community Server |
+| Database Driver | PyMongo |
+| Authentication | JWT, bcrypt |
+| AI Integration | Groq API |
+| Testing | pytest |
+| Development Server | Uvicorn |
+
+## AI/ML Model Details
+
+MarketUp AI uses pre-trained AI models through the Groq API. No custom model training is performed in this project.
+
+**Qwen – qwen/qwen3.8-27b**
+
+Used in the AI Content Studio for:
+- Understanding uploaded product images.
+- Generating image-assisted marketing content.
+- Preparing captions, hashtags and post descriptions.
+
+**GPT-OSS 120B – openai/gpt-oss-120b**
+
+Used in the Campaign Studio for:
+- Generating campaign strategies.
+- Suggesting promotional ideas.
+- Preparing campaign activities.
+- Providing suggested budget allocation.
+
+The two models handle separate workflows in the application.
+
+## System Architecture
+
+MarketUp AI follows a browser-based client-server architecture.
+
+1. **Frontend:** HTML, CSS, JavaScript and Bootstrap handle the user interface and interactions.
+2. **Backend:** FastAPI handles requests, authentication, validation and application logic.
+3. **Database:** MongoDB stores user accounts, business profiles, content, plans and campaign records.
+4. **AI Integration:** The backend communicates with the Groq API for image-assisted content and campaign generation.
+
+The frontend communicates with FastAPI through HTTP requests and JSON responses.
+
+## Database Structure
+
+The application uses a MongoDB database named `marketup`.
+
+| Collection | Purpose |
+|---|---|
+| users | User account information |
+| businesses | Business profiles |
+| contents | Generated and saved content |
+| content_plans | Content planning records |
+| campaigns | Marketing campaign records |
+
+The development setup uses MongoDB Community Server locally.
+
+## Project Structure
+
+```text
+MarketUp/
+│
+├── backend/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── tests/
+│   ├── utils/
+│   ├── main.py
+│   ├── database.py
+│   ├── config.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   └── other application pages
+│
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- MongoDB Community Server
+- Git
+- Groq API key
+- Visual Studio Code (recommended)
+
+### 1. Clone the repository
 
 ```powershell
-cd c:\Users\Bhuvan\Documents\MarketUp
+git clone https://github.com/bhuvanadattareguri04-droid/marketup-ai.git
+```
+
+```powershell
+cd marketup-ai
+```
+
+### 2. Create a virtual environment
+
+```powershell
 python -m venv backend\.venv
+```
+
+Activate it:
+
+```powershell
 .\backend\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
 pip install -r backend\requirements.txt
 ```
 
-### 2. Configure environment variables
+### 4. Configure environment variables
 
-Copy `backend/.env.example` to `backend/.env` and set:
+Create a private `backend/.env` file and configure your MongoDB connection, Groq API key, model identifiers and JWT secret.
 
-- `MONGODB_URI`: MongoDB Atlas or local MongoDB connection string
-- `MONGODB_DB_NAME`: `marketup`
-- `JWT_SECRET`: Strong random secret key
-- `GROQ_API_KEY`: Your Groq API key (`gsk_...`)
-- `GROQ_MODEL`: e.g. `openai/gpt-oss-120b`
+Keep your actual credentials private. Never commit the `.env` file to GitHub.
 
-### 3. Seed the three Buildathon test business accounts (idempotent)
+### 5. Prepare sample accounts
+
+Run the database seeding script:
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m backend.seed
+python -m backend.seed
 ```
 
-> **Development & Buildathon Testing Only:** The pre-created accounts below are for local development and academic/Buildathon demonstration only. Do not use these credentials in production.
+This prepares the sample business accounts and their initial marketing records for testing.
 
-| Business | Owner | Email | Password |
-| :--- | :--- | :--- | :--- |
-| Sweet Cravings Bakery | Ananya Rao | `bakery@marketup.test` | `Bakery@123` |
-| Brew & Bean Café | Rahul Sharma | `cafe@marketup.test` | `Cafe@123` |
-| Spice Garden Restaurant | Priya Reddy | `restaurant@marketup.test` | `Restaurant@123` |
+### 6. Start the application
 
-Running `python -m backend.seed` multiple times is safe and idempotent—it never deletes existing data or duplicates accounts/records.
-
-### 4. Start the backend & frontend server
+Run the FastAPI server from the project root:
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open **http://127.0.0.1:8000** in your browser.
+Open the following address in your browser:
+
+**http://127.0.0.1:8000**
+
+## Testing
+
+Backend API tests are implemented using pytest.
+
+Run the tests with:
+
+```powershell
+python -m pytest backend\tests\test_marketup_api.py -v
+```
+
+The test suite covers API functionality, authentication, database-related operations, AI service handling and image upload validation.
+
+## Screenshots of the Application
+
+Screenshots of the main application modules will be added here to demonstrate the working interface and its features.
+
+## Challenges Faced
+
+During development, we worked through several implementation challenges:
+
+- Connecting the frontend pages with the FastAPI backend.
+- Configuring MongoDB and maintaining separate business data.
+- Integrating external AI models through the Groq API.
+- Connecting uploaded product images with generated marketing content.
+- Handling AI responses and displaying them in a structured format.
+- Keeping API credentials and database configuration separate from public source code.
+
+## Future Enhancements
+
+MarketUp AI is an MVP, and several improvements can be considered for future versions:
+
+- Direct social media publishing integration.
+- Automated post scheduling.
+- AI-generated promotional posters and images.
+- Advanced marketing analytics.
+- Audience engagement insights.
+- Cloud deployment and improved scalability.
 
 ---
 
-## Running Automated Tests
+## Project Information
 
-```powershell
-.\backend\.venv\Scripts\python.exe -m pytest backend\tests\test_marketup_api.py -v
-```
+**Project Name:** MarketUp AI
+
+**Tagline:** Smarter Marketing. Better Growth.
+
+**Project Type:** AI-powered Business Growth & Marketing Assistant
+
+**Development Scope:** Minimum Viable Product (MVP)
+
+**GitHub Repository:**  
+https://github.com/bhuvanadattareguri04-droid/marketup-ai
+
+---
+
+*Developed as a Buildathon project to explore practical applications of Artificial Intelligence in small-business marketing.*
