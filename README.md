@@ -11,7 +11,7 @@ Marketing is an important part of running a business, but managing social media 
 
 MarketUp AI brings these activities together in one place. It uses AI to help business owners prepare social media posts, understand product images, organise content schedules and develop marketing campaigns based on their business goals.
 
-The project was developed as a Minimum Viable Product (MVP) for the Buildathon, focusing on practical AI integration and useful workflows for local businesses, startups and entrepreneurs.
+The project was developed as a Minimum Viable Product (MVP) , focusing on practical AI integration and useful workflows for local businesses, startups and entrepreneurs.
 
 ## Features
 
