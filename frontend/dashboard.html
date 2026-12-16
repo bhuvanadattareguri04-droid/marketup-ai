@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — MarketUp AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="mu-app-shell">
+    <aside id="mu-sidebar" class="mu-sidebar"></aside>
+    <div id="mu-mobile-backdrop" class="mu-mobile-backdrop"></div>
+
+    <div class="mu-main-wrapper">
+      <header id="mu-topbar" class="mu-topbar"></header>
+
+      <main class="mu-content-area">
+        <div id="dash-alert" class="d-none mb-3"></div>
+
+        <!-- Welcome & Quick Actions -->
+        <section class="mu-card p-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <h2 class="h4 mb-1" id="dash-greeting">Welcome back</h2>
+              <p class="small text-secondary mb-0" id="dash-subtitle">Loading your marketing overview...</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="content-studio.html" class="btn btn-primary btn-sm">
+                <i class="bi bi-stars" aria-hidden="true"></i>
+                <span>Create Content</span>
+              </a>
+              <a href="content-planner.html" class="btn btn-accent btn-sm">
+                <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+                <span>Plan Week</span>
+              </a>
+              <a href="campaign-studio.html" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-megaphone" aria-hidden="true"></i>
+                <span>New Campaign</span>
+              </a>
+              <a href="business-profile.html" class="btn btn-soft btn-sm">
+                <i class="bi bi-shop" aria-hidden="true"></i>
+                <span>Business Profile</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Stats Row -->
+        <section class="row g-3 mb-4" aria-label="Marketing summary metrics">
+          <div class="col-6 col-lg-3">
+            <div class="mu-card p-3 p-md-4 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mu-stat-label">Total Campaigns</span>
+                <span class="mu-icon-box mu-icon-box-accent" style="width:36px;height:36px;font-size:1rem;"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
+              </div>
+              <div class="mu-stat-value" id="stat-campaigns">0</div>
+              <div class="small text-muted mt-1">All saved campaigns</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="mu-card p-3 p-md-4 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mu-stat-label">Active Campaigns</span>
+                <span class="mu-icon-box" style="width:36px;height:36px;font-size:1rem;"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span>
+              </div>
+              <div class="mu-stat-value" id="stat-active-campaigns">0</div>
+              <div class="small text-muted mt-1">Currently running</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="mu-card p-3 p-md-4 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mu-stat-label">Scheduled Posts</span>
+                <span class="mu-icon-box mu-icon-box-accent" style="width:36px;height:36px;font-size:1rem;"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+              </div>
+              <div class="mu-stat-value" id="stat-planned">0</div>
+              <div class="small text-muted mt-1" id="stat-planned-sub">0 planned · 0 completed</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="mu-card p-3 p-md-4 h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mu-stat-label">Saved Content</span>
+                <span class="mu-icon-box" style="width:36px;height:36px;font-size:1rem;"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span>
+              </div>
+              <div class="mu-stat-value" id="stat-content">0</div>
+              <div class="small text-muted mt-1">Posts, captions &amp; scripts</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="row g-4 mb-4">
+          <div class="col-lg-4">
+            <div class="mu-card p-4 h-100">
+              <h2 class="h6 mb-3">Content by Type</h2>
+              <div id="chart-type-empty" class="mu-empty-state py-4 d-none">
+                <p class="small text-secondary mb-0">No saved content yet to break down by type.</p>
+              </div>
+              <div class="mu-chart-box" id="chart-type-wrap">
+                <canvas id="chart-content-type"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="mu-card p-4 h-100">
+              <h2 class="h6 mb-3">Planned vs Completed Posts</h2>
+              <div id="chart-status-empty" class="mu-empty-state py-4 d-none">
+                <p class="small text-secondary mb-0">No scheduled posts yet. Add items in Content Planner.</p>
+              </div>
+              <div class="mu-chart-box" id="chart-status-wrap">
+                <canvas id="chart-post-status"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="mu-card p-4 h-100">
+              <h2 class="h6 mb-3">7-Day Marketing Activity</h2>
+              <div id="chart-activity-empty" class="mu-empty-state py-4 d-none">
+                <p class="small text-secondary mb-0">Create content, plans, or campaigns to view activity trends.</p>
+              </div>
+              <div class="mu-chart-box" id="chart-activity-wrap">
+                <canvas id="chart-activity-overview"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Content, Campaigns & Activity -->
+        <section class="row g-4">
+          <div class="col-lg-4">
+            <div class="mu-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Recent Content</h2>
+                <a href="my-content.html" class="small fw-semibold">View all</a>
+              </div>
+              <div id="recent-content-list" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="mu-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Recent Campaigns</h2>
+                <a href="campaign-studio.html" class="small fw-semibold">Open studio</a>
+              </div>
+              <div id="recent-campaigns-list" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="mu-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Recent Activity</h2>
+                <a href="content-planner.html" class="small fw-semibold">Planner</a>
+              </div>
+              <div id="recent-activity-list" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

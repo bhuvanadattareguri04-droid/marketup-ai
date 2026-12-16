@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Content Planner — MarketUp AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="mu-app-shell">
+    <aside id="mu-sidebar" class="mu-sidebar"></aside>
+    <div id="mu-mobile-backdrop" class="mu-mobile-backdrop"></div>
+
+    <div class="mu-main-wrapper">
+      <header id="mu-topbar" class="mu-topbar"></header>
+
+      <main class="mu-content-area">
+        <div id="planner-alert" class="d-none mb-3"></div>
+
+        <!-- Scope notice & Top Controls -->
+        <div class="mu-card p-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="small text-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-info-circle text-success" aria-hidden="true"></i>
+            <span>Organize and track your social media schedule. Posts are planned here and not auto-published externally.</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="open-ai-plan-btn" class="btn btn-accent btn-sm">
+              <i class="bi bi-stars" aria-hidden="true"></i>
+              <span>Generate Weekly AI Plan</span>
+            </button>
+            <button type="button" id="open-add-post-btn" class="btn btn-primary btn-sm">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              <span>Add Post Manually</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Generated Weekly Plan Preview (hidden until generated) -->
+        <section id="ai-plan-preview" class="mu-card p-4 mb-4 d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h2 class="h5 mb-1">Generated Weekly Content Plan</h2>
+              <p class="small text-secondary mb-0" id="ai-plan-notice"></p>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" id="discard-ai-plan-btn" class="btn btn-soft btn-sm">Discard</button>
+              <button type="button" id="save-ai-plan-btn" class="btn btn-primary btn-sm">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                <span>Save Weekly Plan to Calendar</span>
+              </button>
+            </div>
+          </div>
+          <div id="ai-plan-cards" class="row g-3"></div>
+        </section>
+
+        <!-- Calendar View -->
+        <section class="mu-card p-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="cal-prev" class="btn btn-soft btn-sm" aria-label="Previous period">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              </button>
+              <h2 class="h5 mb-0 px-2" id="calendar-period-label">Calendar</h2>
+              <button type="button" id="cal-next" class="btn btn-soft btn-sm" aria-label="Next period">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="cal-today" class="btn btn-outline-primary btn-sm ms-1">Today</button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <div class="btn-group" role="group" aria-label="Calendar view mode">
+                <button type="button" id="view-week-btn" class="btn btn-soft btn-sm">Week</button>
+                <button type="button" id="view-month-btn" class="btn btn-primary btn-sm">Month</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 small mb-3">
+            <span><span class="mu-badge mu-badge-orange">Planned</span></span>
+            <span><span class="mu-badge mu-badge-green">Completed</span></span>
+            <span><span class="mu-badge mu-badge-neutral">Draft</span></span>
+          </div>
+
+          <div class="mu-calendar-grid mb-2" id="calendar-headers">
+            <div class="mu-calendar-day-header">Mon</div>
+            <div class="mu-calendar-day-header">Tue</div>
+            <div class="mu-calendar-day-header">Wed</div>
+            <div class="mu-calendar-day-header">Thu</div>
+            <div class="mu-calendar-day-header">Fri</div>
+            <div class="mu-calendar-day-header">Sat</div>
+            <div class="mu-calendar-day-header">Sun</div>
+          </div>
+          <div id="calendar-grid" class="mu-calendar-grid"></div>
+        </section>
+
+        <!-- Scheduled Posts List -->
+        <section class="mu-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 mb-0">All Scheduled Posts</h2>
+            <select id="status-filter" class="form-select form-select-sm" style="width: auto; min-height: 36px;" aria-label="Filter scheduled posts by status">
+              <option value="">All Statuses</option>
+              <option value="Planned">Planned</option>
+              <option value="Completed">Completed</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+          <div id="planner-list" class="d-flex flex-column gap-2"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Scheduled Post Dialog -->
+  <dialog id="post-dialog" class="mu-dialog" closedby="any" aria-labelledby="post-dialog-title">
+    <div class="mu-dialog-header">
+      <h1 id="post-dialog-title" class="h5 mb-0">Schedule Post</h1>
+      <button type="button" class="btn-close" aria-label="Close dialog" id="close-post-dialog"></button>
+    </div>
+    <form id="post-dialog-form">
+      <div class="mu-dialog-body">
+        <div class="mb-3">
+          <label for="post-saved-content" class="form-label">Link saved content item (optional)</label>
+          <select class="form-select" id="post-saved-content">
+            <option value="">-- Write custom post or choose saved content --</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="post-title" class="form-label">Post title</label>
+          <input type="text" class="form-control" id="post-title" required minlength="2" maxlength="180" placeholder="e.g., Friday Weekend Cake Offer">
+        </div>
+
+        <div class="mb-3">
+          <label for="post-description" class="form-label">Caption / Notes</label>
+          <textarea class="form-control" id="post-description" rows="3" required minlength="3" maxlength="1500" placeholder="Key caption, talking points, or visual cue for this post."></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="post-hashtags" class="form-label">Hashtags (optional)</label>
+          <input type="text" class="form-control" id="post-hashtags" placeholder="e.g., #SweetCravingsBakery #WeekendTreats">
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label for="post-date" class="form-label">Publication date</label>
+            <input type="date" class="form-control" id="post-date" required>
+          </div>
+          <div class="col-md-4">
+            <label for="post-platform" class="form-label">Platform</label>
+            <select class="form-select" id="post-platform">
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="LinkedIn">LinkedIn</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="post-status" class="form-label">Status</label>
+            <select class="form-select" id="post-status">
+              <option value="Planned">Planned</option>
+              <option value="Completed">Completed</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="mu-dialog-footer">
+        <button type="button" id="delete-post-btn" class="btn btn-outline-danger me-auto d-none">Delete</button>
+        <button type="button" id="cancel-post-dialog" class="btn btn-soft">Cancel</button>
+        <button type="submit" id="save-post-btn" class="btn btn-primary">Save Post</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Generate Weekly Plan Prompt Dialog -->
+  <dialog id="ai-plan-dialog" class="mu-dialog" closedby="any" aria-labelledby="ai-plan-dialog-title">
+    <div class="mu-dialog-header">
+      <h1 id="ai-plan-dialog-title" class="h5 mb-0">Generate Weekly Content Plan</h1>
+      <button type="button" class="btn-close" aria-label="Close dialog" id="close-ai-plan-dialog"></button>
+    </div>
+    <form id="ai-plan-form">
+      <div class="mu-dialog-body">
+        <div class="mb-3">
+          <label for="plan-week-start" class="form-label">Week starting (Monday)</label>
+          <input type="date" class="form-control" id="plan-week-start" required>
+        </div>
+        <div class="mb-3">
+          <label for="plan-focus-goal" class="form-label">Weekly marketing focus (optional)</label>
+          <input type="text" class="form-control" id="plan-focus-goal" maxlength="250" placeholder="e.g., Boost weekend pre-orders and showcase behind-the-scenes">
+        </div>
+      </div>
+      <div class="mu-dialog-footer">
+        <button type="button" id="cancel-ai-plan-dialog" class="btn btn-soft">Cancel</button>
+        <button type="submit" id="submit-ai-plan-btn" class="btn btn-accent">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+          <span>Generate 7-Day Plan</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/content-planner.js"></script>
+</body>
+</html>

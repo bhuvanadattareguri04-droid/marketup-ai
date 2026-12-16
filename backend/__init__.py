@@ -1,0 +1,1 @@
+"""MarketUp AI backend package."""

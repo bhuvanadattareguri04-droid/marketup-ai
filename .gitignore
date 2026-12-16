@@ -1,0 +1,46 @@
+# Environment variables (keep *.env.example templates)
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+*.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Locally uploaded user images & private runtime data
+backend/uploads/
+backend/.demo_store.json
+*.sqlite
+*.sqlite3
+*.db
+
+# Temporary, log & backup files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

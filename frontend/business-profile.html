@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Profile — MarketUp AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="mu-app-shell">
+    <aside id="mu-sidebar" class="mu-sidebar"></aside>
+    <div id="mu-mobile-backdrop" class="mu-mobile-backdrop"></div>
+
+    <div class="mu-main-wrapper">
+      <header id="mu-topbar" class="mu-topbar"></header>
+
+      <main class="mu-content-area">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="mu-card p-4 p-md-5">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                  <span class="mu-badge mu-badge-green mb-2">Brand Context for AI</span>
+                  <h2 class="h4 mb-1" id="profile-heading">Set Up Your Business Profile</h2>
+                  <p class="small text-secondary mb-0">
+                    MarketUp AI uses these details to personalize every generated post, weekly plan, and campaign.
+                  </p>
+                </div>
+              </div>
+
+              <div id="profile-alert" class="d-none mb-3"></div>
+
+              <form id="business-profile-form" method="post" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="business_name" class="form-label">Business name</label>
+                    <input type="text" class="form-control" id="business_name" name="business_name" required minlength="2" maxlength="120" placeholder="e.g., Sweet Cravings Bakery">
+                    <div class="field-error">Enter your business name.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="category" class="form-label">Business category</label>
+                    <input type="text" class="form-control" id="category" name="category" required minlength="2" maxlength="80" placeholder="e.g., Local Bakery & Custom Cakes">
+                    <div class="field-error">Enter a business category.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="description" class="form-label">Business description</label>
+                    <textarea class="form-control" id="description" name="description" required minlength="10" maxlength="1500" placeholder="Describe what makes your business special, your story, and customer experience."></textarea>
+                    <div class="field-error">Please enter at least 10 characters describing your business.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="products_services" class="form-label">Products or services</label>
+                    <textarea class="form-control" id="products_services" name="products_services" required minlength="3" maxlength="1000" placeholder="List your core products or services (e.g., Custom birthday cakes, weekend dessert boxes, pastries)."></textarea>
+                    <div class="field-error">List your main products or services.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="target_audience" class="form-label">Target audience</label>
+                    <input type="text" class="form-control" id="target_audience" name="target_audience" required minlength="3" maxlength="500" placeholder="e.g., Local families & young professionals">
+                    <div class="field-error">Describe your target audience.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="location" class="form-label">Business location</label>
+                    <input type="text" class="form-control" id="location" name="location" required minlength="2" maxlength="120" placeholder="e.g., Indiranagar, Bengaluru">
+                    <div class="field-error">Enter your city or neighborhood.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="brand_voice" class="form-label">Brand voice</label>
+                    <select class="form-select" id="brand_voice" name="brand_voice" required>
+                      <option value="">Select brand voice...</option>
+                      <option value="Friendly, warm, and welcoming">Friendly, warm, and welcoming</option>
+                      <option value="Professional, trustworthy, and clear">Professional, trustworthy, and clear</option>
+                      <option value="Creative, playful, and energetic">Creative, playful, and energetic</option>
+                      <option value="Persuasive, value-driven, and bold">Persuasive, value-driven, and bold</option>
+                      <option value="Friendly, warm, appetizing, and community-focused">Friendly, warm, appetizing, and community-focused</option>
+                    </select>
+                    <div class="field-error">Choose a brand voice.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <fieldset>
+                      <legend class="form-label">Preferred marketing platforms</legend>
+                      <div class="d-flex flex-wrap gap-3 pt-2">
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="Instagram" id="plat-ig" name="platforms">
+                          <label class="form-check-label" for="plat-ig">Instagram</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="Facebook" id="plat-fb" name="platforms">
+                          <label class="form-check-label" for="plat-fb">Facebook</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" value="LinkedIn" id="plat-li" name="platforms">
+                          <label class="form-check-label" for="plat-li">LinkedIn</label>
+                        </div>
+                      </div>
+                      <div id="platform-error" class="text-danger small mt-1 d-none">Select at least one marketing platform.</div>
+                    </fieldset>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                  <a href="dashboard.html" class="btn btn-soft">Back to Dashboard</a>
+                  <button type="submit" id="save-profile-btn" class="btn btn-primary px-4">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Save Business Profile</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/business-profile.js"></script>
+</body>
+</html>
