@@ -223,7 +223,26 @@ The test suite covers API functionality, authentication, database-related operat
 
 ## Screenshots of the Application
 
-Screenshots of the main application modules will be added here to demonstrate the working interface and its features.
+
+## Screenshots of the Application
+
+### 1. Login Page
+![Login Page](<screenshots/login.png>)
+
+### 2. Dashboard
+![Dashboard](<screenshots/Dashboard.png>)
+
+### 3. AI Content Studio
+![AI Content Studio](<screenshots/Ai Content Studio.png>)
+
+### 4. Campaign Studio
+![Campaign Studio](<screenshots/Campaign Studio.png>)
+
+### 5. Content Planner
+![Content Planner](<screenshots/Content Planner.png>)
+
+### 6. My Contents and Plans
+![My Contents and Plans](<screenshots/My Contents and Plan.png>)
 
 ## Challenges Faced
 
